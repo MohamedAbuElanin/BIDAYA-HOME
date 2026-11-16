@@ -59,8 +59,10 @@ Orders are persisted only by the `submit-order` Edge Function. The
 `invite-admin-user` function verifies the caller's Auth JWT and `super_admin`
 role before inviting an account. Both functions are deployed to the production
 project. Their allowed origins are configured; Auth email delivery still needs
-verification before the invite workflow is ready to use. A WhatsApp fallback
-draft is not an order.
+verification before the invite and password-recovery workflows are ready to
+use. Password recovery redirects to `/admin`; configure the deployed site URL
+and allowed redirect URLs in Supabase Auth, and verify email delivery. A
+WhatsApp fallback draft is not an order.
 
 The existing production catalog and settings are preserved. The generated
 store catalog seed inserts only missing categories, subcategories, brands,
