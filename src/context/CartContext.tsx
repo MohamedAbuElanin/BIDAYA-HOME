@@ -78,8 +78,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     const productName = lang === 'en' ? (product.name_en || product.name_ar) : product.name_ar;
     showToast(lang === 'en'
-      ? `Added "${productName}" to your order ✨`
-      : `تمت إضافة "${productName}" إلى سلة الطلبات ✨`);
+      ? `Added "${productName}" to your order`
+      : `تمت إضافة "${productName}" إلى سلة الطلبات`);
   };
 
   const removeFromCart = (productId: string) => {

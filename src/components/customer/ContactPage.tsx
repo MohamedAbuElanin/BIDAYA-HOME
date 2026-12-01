@@ -31,7 +31,7 @@ export const ContactPage: React.FC = () => {
 
     const text = lang === 'en'
       ? `Hello, a new message from Bidaya Home website:\nName: ${name || 'Not provided'}\nPhone: ${phone || 'Not provided'}\nMessage:\n${message}`
-      : `السلام عليكم، رسالة جديدة من موقع بداية هوم:\n👤 الاسم: ${name || 'غير محدد'}\n📱 الهاتف: ${phone || 'غير محدد'}\n💬 الرسالة:\n${message}`;
+      : `السلام عليكم، رسالة جديدة من موقع بداية هوم:\nالاسم: ${name || 'غير محدد'}\nالهاتف: ${phone || 'غير محدد'}\nالرسالة:\n${message}`;
     const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };

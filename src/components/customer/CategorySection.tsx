@@ -235,7 +235,8 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                       {count} {lang === 'en' ? (count === 1 ? 'product' : tx(t.categories.productsCount)) : (count === 1 ? 'منتج متوفر' : 'منتجات متوفرة')}
                     </span>
                     <span style={{ fontSize: '0.82rem', color: '#FDE68A', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      {tx(t.categoriesPage.browseCategory)} ←
+                      <span>{tx(t.categoriesPage.browseCategory)}</span>
+                      <i className={`fa-solid ${lang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}`} aria-hidden="true" />
                     </span>
                   </div>
                 </div>

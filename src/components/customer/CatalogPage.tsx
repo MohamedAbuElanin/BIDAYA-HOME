@@ -487,7 +487,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterOffersOnly(e.target.checked)}
                     style={{ accentColor: 'var(--accent-500)' }}
                   />
-                  <span>{tx(t.catalog.offersOnly)} 🔥</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <span>{tx(t.catalog.offersOnly)}</span>
+                    <i className="fa-solid fa-fire" style={{ color: '#EA580C' }} aria-hidden="true" />
+                  </span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -496,7 +499,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterNewOnly(e.target.checked)}
                     style={{ accentColor: 'var(--primary-700)' }}
                   />
-                  <span>{tx(t.catalog.newOnly)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <span>{tx(t.catalog.newOnly)}</span>
+                    <i className="fa-solid fa-wand-magic-sparkles" style={{ color: 'var(--primary-700)' }} aria-hidden="true" />
+                  </span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -505,7 +511,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterFeaturedOnly(e.target.checked)}
                     style={{ accentColor: 'var(--primary-700)' }}
                   />
-                  <span>{tx(t.catalog.featuredOnly)}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <span>{tx(t.catalog.featuredOnly)}</span>
+                    <i className="fa-solid fa-star" style={{ color: '#D97706' }} aria-hidden="true" />
+                  </span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -555,12 +564,12 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               }}
             >
               {[
-                { id: 'all', label: lang === 'en' ? 'All Products' : 'جميع المنتجات', icon: '🛍️' },
-                { id: 'offers', label: lang === 'en' ? 'Special Offers' : 'العروض والتخفيضات', icon: '🔥' },
-                { id: 'new', label: lang === 'en' ? 'New Arrivals' : 'وصل حديثًا', icon: '✨' },
-                { id: 'best_sellers', label: lang === 'en' ? 'Best Sellers' : 'الأكثر مبيعًا', icon: '🏆' },
-                { id: 'most_viewed', label: lang === 'en' ? 'Most Viewed' : 'الأكثر مشاهدة', icon: '👁️' },
-                { id: 'featured', label: lang === 'en' ? "Bidaya's Choice" : 'اختيارات Bidaya Home', icon: '⭐' }
+                { id: 'all', label: lang === 'en' ? 'All Products' : 'جميع المنتجات', iconClass: 'fa-solid fa-bag-shopping' },
+                { id: 'offers', label: lang === 'en' ? 'Special Offers' : 'العروض والتخفيضات', iconClass: 'fa-solid fa-fire' },
+                { id: 'new', label: lang === 'en' ? 'New Arrivals' : 'وصل حديثًا', iconClass: 'fa-solid fa-wand-magic-sparkles' },
+                { id: 'best_sellers', label: lang === 'en' ? 'Best Sellers' : 'الأكثر مبيعًا', iconClass: 'fa-solid fa-trophy' },
+                { id: 'most_viewed', label: lang === 'en' ? 'Most Viewed' : 'الأكثر مشاهدة', iconClass: 'fa-solid fa-eye' },
+                { id: 'featured', label: lang === 'en' ? "Bidaya's Choice" : 'اختيارات Bidaya Home', iconClass: 'fa-solid fa-star' }
               ].map((col) => {
                 const isSelected = selectedCollection === col.id;
                 return (
@@ -584,7 +593,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                       transition: 'all 0.15s ease'
                     }}
                   >
-                    <span>{col.icon}</span>
+                    <i className={col.iconClass} aria-hidden="true" />
                     <span>{col.label}</span>
                   </button>
                 );
@@ -676,12 +685,33 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                 )}
 
                 {selectedCollection !== 'all' && (
-                  <span className="badge" style={{ backgroundColor: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D' }}>
-                    {selectedCollection === 'offers' ? '🔥 العروض' :
-                     selectedCollection === 'new' ? '✨ وصل حديثًا' :
-                     selectedCollection === 'best_sellers' ? '🏆 الأكثر مبيعًا' :
-                     selectedCollection === 'most_viewed' ? '👁️ الأكثر مشاهدة' :
-                     '⭐ اختيارات Bidaya Home'}
+                  <span className="badge" style={{ backgroundColor: '#FEF3C7', color: '#92400E', border: '1px solid #FCD34D', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    {selectedCollection === 'offers' ? (
+                      <>
+                        <i className="fa-solid fa-fire" aria-hidden="true" />
+                        <span>{lang === 'en' ? 'Offers' : 'العروض'}</span>
+                      </>
+                    ) : selectedCollection === 'new' ? (
+                      <>
+                        <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" />
+                        <span>{lang === 'en' ? 'New Arrivals' : 'وصل حديثًا'}</span>
+                      </>
+                    ) : selectedCollection === 'best_sellers' ? (
+                      <>
+                        <i className="fa-solid fa-trophy" aria-hidden="true" />
+                        <span>{lang === 'en' ? 'Best Sellers' : 'الأكثر مبيعًا'}</span>
+                      </>
+                    ) : selectedCollection === 'most_viewed' ? (
+                      <>
+                        <i className="fa-solid fa-eye" aria-hidden="true" />
+                        <span>{lang === 'en' ? 'Most Viewed' : 'الأكثر مشاهدة'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <i className="fa-solid fa-star" aria-hidden="true" />
+                        <span>{lang === 'en' ? "Bidaya's Choice" : 'اختيارات Bidaya Home'}</span>
+                      </>
+                    )}
                     <X size={12} style={{ cursor: 'pointer', marginInlineStart: '4px' }} onClick={() => setSelectedCollection('all')} />
                   </span>
                 )}
@@ -702,9 +732,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
 
                 <button
                   onClick={clearAllFilters}
-                  style={{ background: 'none', border: 'none', color: '#DC2626', fontSize: '0.78rem', cursor: 'pointer', fontWeight: 700 }}
+                  style={{ background: 'none', border: 'none', color: '#DC2626', fontSize: '0.78rem', cursor: 'pointer', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 >
-                  {tx(t.catalog.clearAll)}
+                  <span>{tx(t.catalog.clearAll)}</span>
+                  <i className="fa-solid fa-xmark" aria-hidden="true" />
                 </button>
               </div>
             )}

@@ -12,7 +12,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   facebook_url: 'https://www.facebook.com/triple3homeegypt',
   instagram_url: 'https://www.instagram.com/bidaya_home1/',
   store_address: 'جمهورية مصر العربية — خدمة الشحن متوفرة لجميع المحافظات',
-  whatsapp_template: `🛍️ *طلب جديد - Bidaya Home*
+  whatsapp_template: `*طلب جديد - Bidaya Home*
 
 *بيانات العميل:*
 الاسم: {CUSTOMER_NAME}

@@ -539,8 +539,14 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({ currentUse
 
                       {/* Views / Requests */}
                       <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: '#64748B' }}>
-                        <div>👁️ {product.views_count || 0} مشاهدة</div>
-                        <div>🛒 {product.request_count || 0} طلب</div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <i className="fa-solid fa-eye" aria-hidden="true" />
+                          <span>{product.views_count || 0} مشاهدة</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px' }}>
+                          <i className="fa-solid fa-cart-shopping" aria-hidden="true" />
+                          <span>{product.request_count || 0} طلب</span>
+                        </div>
                       </td>
 
                       {/* Actions */}
@@ -931,7 +937,12 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({ currentUse
                           textAlign: 'center'
                         }}
                       >
-                        {formPrimaryImgIdx === idx ? 'الرئيسية ⭐' : 'تعيين رئيسية'}
+                        {formPrimaryImgIdx === idx ? (
+                          <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            <span>الرئيسية</span>
+                            <i className="fa-solid fa-star" aria-hidden="true" />
+                          </span>
+                        ) : 'تعيين رئيسية'}
                       </button>
                       <button
                         type="button"
@@ -953,7 +964,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({ currentUse
                           fontSize: '0.7rem'
                         }}
                       >
-                        ✕
+                        <i className="fa-solid fa-xmark" aria-hidden="true" />
                       </button>
                     </div>
                   ))}
@@ -1004,7 +1015,7 @@ export const ProductManagement: React.FC<ProductManagementProps> = ({ currentUse
                   <div key={idx} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', backgroundColor: '#F8FAFC', borderRadius: '6px', marginBottom: '4px', fontSize: '0.85rem' }}>
                     <span><strong>{spec.key}:</strong> {spec.value}</span>
                     <button type="button" onClick={() => handleRemoveSpec(idx)} style={{ border: 'none', background: 'none', color: '#DC2626', cursor: 'pointer' }}>
-                      ✕
+                      <i className="fa-solid fa-xmark" aria-hidden="true" />
                     </button>
                   </div>
                 ))}

@@ -38,13 +38,38 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const getRoleArabicName = (role: string) => {
+  const renderRoleBadgeContent = (role: string) => {
     switch (role) {
-      case 'super_admin': return '👑 Super Admin (مدير عام)';
-      case 'admin': return '⚡ Admin (مدير نظام)';
-      case 'catalog_manager': return '🏷️ مدير الكتالوج والمنتجات';
-      case 'order_manager': return '📦 مدير الطلبات والمبيعات';
-      default: return role;
+      case 'super_admin':
+        return (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <i className="fa-solid fa-crown" aria-hidden="true" />
+            <span>Super Admin (مدير عام)</span>
+          </span>
+        );
+      case 'admin':
+        return (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <i className="fa-solid fa-bolt" aria-hidden="true" />
+            <span>Admin (مدير نظام)</span>
+          </span>
+        );
+      case 'catalog_manager':
+        return (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <i className="fa-solid fa-tag" aria-hidden="true" />
+            <span>مدير الكتالوج والمنتجات</span>
+          </span>
+        );
+      case 'order_manager':
+        return (
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <i className="fa-solid fa-box" aria-hidden="true" />
+            <span>مدير الطلبات والمبيعات</span>
+          </span>
+        );
+      default:
+        return role;
     }
   };
 
@@ -152,7 +177,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               {currentUser.name}
             </div>
             <div style={{ fontSize: '0.72rem', color: '#94A3B8' }}>
-              {getRoleArabicName(currentUser.role)}
+              {renderRoleBadgeContent(currentUser.role)}
             </div>
           </div>
         </div>

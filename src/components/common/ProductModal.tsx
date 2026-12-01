@@ -79,7 +79,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      showToast(lang === 'en' ? 'Product link copied' : 'تم نسخ رابط المنتج إلى الحافظة 📋');
+      showToast(lang === 'en' ? 'Product link copied' : 'تم نسخ رابط المنتج إلى الحافظة');
     }
   };
 

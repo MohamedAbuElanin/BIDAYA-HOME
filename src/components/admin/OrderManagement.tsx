@@ -88,7 +88,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({ currentUser })
     if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
       cleanPhone = `20${cleanPhone.substring(1)}`;
     }
-    const text = `مرحباً ${order.customer.name}، نتواصل معك من فريق مبيعات بداية هوم بخصوص طلبك رقم #${order.order_number} 🌸`;
+    const text = `مرحباً ${order.customer.name}، نتواصل معك من فريق مبيعات بداية هوم بخصوص طلبك رقم #${order.order_number}`;
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 

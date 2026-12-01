@@ -317,8 +317,13 @@ export const CheckoutModal: React.FC = () => {
               <Truck size={20} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
-                {createdOrder ? tx(t.checkout.successTitle) : tx(t.checkout.formTitle)}
+              <h2 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                {createdOrder ? (
+                  <>
+                    <i className="fa-solid fa-circle-check" style={{ color: '#10B981' }} aria-hidden="true" />
+                    <span>{tx(t.checkout.successTitle)}</span>
+                  </>
+                ) : tx(t.checkout.formTitle)}
               </h2>
               <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', display: 'block', marginTop: '2px' }}>
                 {createdOrder ? `${tx(t.checkout.orderNumber)}: ${createdOrder.order_number}` : tx(t.checkout.cashInspection)}

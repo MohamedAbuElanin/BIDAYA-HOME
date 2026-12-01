@@ -36,7 +36,7 @@ export const CustomerManagement: React.FC = () => {
     if (cleanPhone.startsWith('01') && cleanPhone.length === 11) {
       cleanPhone = `20${cleanPhone.substring(1)}`;
     }
-    const text = `مرحباً ${name}، نتواصل معك من متجر بداية هوم 🌸`;
+    const text = `مرحباً ${name}، نتواصل معك من متجر بداية هوم`;
     window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 

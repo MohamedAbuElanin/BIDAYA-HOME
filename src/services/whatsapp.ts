@@ -35,7 +35,7 @@ export const formatWhatsAppMessage = (order: Order, _settings?: SiteSettings): s
           ? 'اطلب السعر'
           : `${formatPrice(item.total_price)} ج.م`;
 
-      return `🔹 ${index + 1}. ${item.product_name}\n   - الكمية: ${item.quantity}\n   - السعر: ${priceStr}\n   - الإجمالي: ${itemTotalStr}\n   - الكود: ${item.product_sku}`;
+      return `${index + 1}. ${item.product_name}\n   - الكمية: ${item.quantity}\n   - السعر: ${priceStr}\n   - الإجمالي: ${itemTotalStr}\n   - الكود: ${item.product_sku}`;
     })
     .join('\n\n');
 
@@ -68,7 +68,7 @@ export const formatWhatsAppMessage = (order: Order, _settings?: SiteSettings): s
   }
 
   const messageLines = [
-    '🛍️ *طلب جديد - Bidaya Home*',
+    '*طلب جديد - Bidaya Home*',
     '',
     '*بيانات العميل:*',
     ...customerLines,
@@ -149,11 +149,11 @@ export const getWhatsAppCheckoutDraftUrl = (
   const productsText = items.map(({ product, quantity }, index) => {
     const price = product.pricing_mode === 'on_request' ? 'اطلب السعر' : `${formatPrice(product.price)} ج.م`;
     const total = product.pricing_mode === 'on_request' ? 'اطلب السعر' : `${formatPrice(product.price * quantity)} ج.م`;
-    return `🔹 ${index + 1}. ${product.name_ar}\n   - الكمية: ${quantity}\n   - السعر: ${price}\n   - الإجمالي: ${total}\n   - الكود: ${product.sku}`;
+    return `${index + 1}. ${product.name_ar}\n   - الكمية: ${quantity}\n   - السعر: ${price}\n   - الإجمالي: ${total}\n   - الكود: ${product.sku}`;
   }).join('\n\n');
   const totalAmount = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const message = [
-    '🛍️ *طلب من موقع بداية هوم - يحتاج تسجيل يدوي*',
+    '*طلب من موقع بداية هوم - يحتاج تسجيل يدوي*',
     'تعذر حفظ الطلب تلقائيًا؛ برجاء تسجيله يدويًا بعد استلام الرسالة. لم يصدر رقم طلب بعد.',
     '',
     '*بيانات العميل:*',
@@ -180,9 +180,9 @@ export const getDirectWhatsAppInquiryUrl = (productTitle?: string, sku?: string)
   const rawPhone = settings.whatsapp_number || OFFICIAL_WHATSAPP_NUMBER;
   const cleanPhone = normalizeWhatsAppNumber(rawPhone);
 
-  let text = 'السلام عليكم، أود الاستفسار عن منتجات بداية هوم 🌸';
+  let text = 'السلام عليكم، أود الاستفسار عن منتجات بداية هوم';
   if (productTitle) {
-    text = `السلام عليكم، أود الاستفسار بخصوص منتج:\n📦 *${productTitle}*\n🔢 كود: ${sku || ''}\nمن موقع بداية هوم.`;
+    text = `السلام عليكم، أود الاستفسار بخصوص منتج:\n*${productTitle}*\nكود: ${sku || ''}\nمن موقع بداية هوم.`;
   }
 
   return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;

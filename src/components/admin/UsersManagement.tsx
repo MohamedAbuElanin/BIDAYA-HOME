@@ -53,13 +53,38 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
     }
   };
 
-  const getRoleArabicName = (role: AdminRole) => {
+  const renderRoleBadgeContent = (role: AdminRole) => {
     switch (role) {
-      case 'super_admin': return '👑 Super Admin (مدير عام كامل الصلاحيات)';
-      case 'admin': return '⚡ Admin (مدير منتجات وطلبات وتحليلات)';
-      case 'catalog_manager': return '🏷️ Catalog Manager (مدير المنتجات والأقسام)';
-      case 'order_manager': return '📦 Order Manager (مدير الطلبات والعملاء)';
-      default: return role;
+      case 'super_admin':
+        return (
+          <>
+            <i className="fa-solid fa-crown" aria-hidden="true" />
+            <span>Super Admin (مدير عام كامل الصلاحيات)</span>
+          </>
+        );
+      case 'admin':
+        return (
+          <>
+            <i className="fa-solid fa-bolt" aria-hidden="true" />
+            <span>Admin (مدير منتجات وطلبات وتحليلات)</span>
+          </>
+        );
+      case 'catalog_manager':
+        return (
+          <>
+            <i className="fa-solid fa-tag" aria-hidden="true" />
+            <span>Catalog Manager (مدير المنتجات والأقسام)</span>
+          </>
+        );
+      case 'order_manager':
+        return (
+          <>
+            <i className="fa-solid fa-box" aria-hidden="true" />
+            <span>Order Manager (مدير الطلبات والعملاء)</span>
+          </>
+        );
+      default:
+        return <span>{role}</span>;
     }
   };
 
@@ -142,6 +167,9 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
                   <td style={{ padding: '12px 16px' }}>
                     <span
                       style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
                         padding: '4px 10px',
                         borderRadius: 'var(--radius-full)',
                         fontSize: '0.78rem',
@@ -150,7 +178,7 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
                         color: user.role === 'super_admin' ? '#92400E' : '#1E40AF'
                       }}
                     >
-                      {getRoleArabicName(user.role)}
+                      {renderRoleBadgeContent(user.role)}
                     </span>
                   </td>
                   <td style={{ padding: '12px 16px', fontSize: '0.8rem', color: '#64748B' }}>
@@ -173,7 +201,10 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
         </h3>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', fontSize: '0.85rem' }}>
           <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-            <div style={{ fontWeight: 800, color: '#92400E', marginBottom: '6px' }}>👑 Super Admin</div>
+            <div style={{ fontWeight: 800, color: '#92400E', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <i className="fa-solid fa-crown" aria-hidden="true" />
+              <span>Super Admin</span>
+            </div>
             <ul style={{ listStyle: 'disc', paddingRight: '16px', color: '#475569', lineHeight: '1.6' }}>
               <li>إدارة كاملة للمنتجات والأقسام</li>
               <li>إدارة وتحديث حالات الطلبات</li>
@@ -183,7 +214,10 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
           </div>
 
           <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-            <div style={{ fontWeight: 800, color: '#1E40AF', marginBottom: '6px' }}>⚡ Admin عام</div>
+            <div style={{ fontWeight: 800, color: '#1E40AF', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <i className="fa-solid fa-bolt" aria-hidden="true" />
+              <span>Admin عام</span>
+            </div>
             <ul style={{ listStyle: 'disc', paddingRight: '16px', color: '#475569', lineHeight: '1.6' }}>
               <li>إدارة المنتجات والأقسام والماركات</li>
               <li>إدارة الطلبات والعملاء</li>
@@ -192,7 +226,10 @@ export const UsersManagement: React.FC<UsersManagementProps> = ({ currentUser })
           </div>
 
           <div style={{ padding: '14px', backgroundColor: '#F8FAFC', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-            <div style={{ fontWeight: 800, color: '#047857', marginBottom: '6px' }}>📦 Order Manager</div>
+            <div style={{ fontWeight: 800, color: '#047857', marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <i className="fa-solid fa-box" aria-hidden="true" />
+              <span>Order Manager</span>
+            </div>
             <ul style={{ listStyle: 'disc', paddingRight: '16px', color: '#475569', lineHeight: '1.6' }}>
               <li>إدارة وتأكيد وشحن الطلبات</li>
               <li>محادثة العملاء وتحديث الحالات</li>

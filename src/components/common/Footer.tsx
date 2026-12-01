@@ -236,10 +236,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
                     fontSize: '0.9rem',
                     fontWeight: 600,
                     cursor: 'pointer',
-                    padding: 0
+                    padding: 0,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px'
                   }}
                 >
-                  {tx(t.footer.allCategories)}
+                  <span>{tx(t.footer.allCategories)}</span>
+                  <i className={`fa-solid ${lang === 'ar' ? 'fa-arrow-left' : 'fa-arrow-right'}`} aria-hidden="true" />
                 </button>
               </li>
             </ul>

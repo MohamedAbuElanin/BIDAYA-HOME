@@ -151,8 +151,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
               <ShoppingBag size={20} />
             </div>
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <span>{newOrders} طلبات جديدة بحاجة للمتابعة 🔥</span>
+          <div style={{ fontSize: '0.75rem', color: '#059669', fontWeight: 700, marginTop: '12px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <i className="fa-solid fa-fire" style={{ color: '#EA580C' }} aria-hidden="true" />
+            <span>{newOrders} طلبات جديدة بحاجة للمتابعة</span>
           </div>
         </div>
 
@@ -381,8 +382,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px' }}>
         {/* Top Viewed */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-lg)', padding: '20px', border: '1px solid #E2E8F0', boxShadow: 'var(--shadow-xs)' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1E293B', marginBottom: '14px', fontFamily: 'Cairo, sans-serif' }}>
-            المنتجات الأكثر مشاهدة وتصفحاً 👁️
+          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1E293B', marginBottom: '14px', fontFamily: 'Cairo, sans-serif', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <i className="fa-solid fa-eye" style={{ color: 'var(--primary-700)' }} aria-hidden="true" />
+            <span>المنتجات الأكثر مشاهدة وتصفحاً</span>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {topViewedProducts.map((p, idx) => (
@@ -405,8 +407,9 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onNavigate
 
         {/* Top Requested */}
         <div style={{ backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-lg)', padding: '20px', border: '1px solid #E2E8F0', boxShadow: 'var(--shadow-xs)' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1E293B', marginBottom: '14px', fontFamily: 'Cairo, sans-serif' }}>
-            المنتجات الأكثر طلباً في السلات 🛒
+          <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#1E293B', marginBottom: '14px', fontFamily: 'Cairo, sans-serif', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <i className="fa-solid fa-cart-shopping" style={{ color: 'var(--accent-600)' }} aria-hidden="true" />
+            <span>المنتجات الأكثر طلباً في السلات</span>
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {topRequestedProducts.map((p, idx) => (
