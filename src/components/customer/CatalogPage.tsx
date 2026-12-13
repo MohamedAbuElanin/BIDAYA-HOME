@@ -1,17 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   Search,
-  Filter,
   ArrowUpDown,
-  X,
-  Sparkles,
-  Flame,
-  Clock,
-  Layers,
-  Check,
-  Grid3X3,
-  ListFilter,
-  RotateCcw
+  X
 } from 'lucide-react';
 import { Product, Category, Brand } from '../../types';
 import { dataStore } from '../../services/dataStore';
@@ -55,7 +46,10 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
   const [filterNewOnly, setFilterNewOnly] = useState(false);
   const [filterFeaturedOnly, setFilterFeaturedOnly] = useState(false);
   const [filterInStockOnly, setFilterInStockOnly] = useState(false);
-  const [maxPrice, setMaxPrice] = useState<number>(1000);
+  // A price filter must never hide products before the customer chooses it.
+  // `null` means "no maximum"; the slider below still starts at the current
+  // catalogue maximum when the customer decides to use it.
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
 
@@ -156,7 +150,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
       }
 
       // Price
-      if (product.price > maxPrice && product.pricing_mode !== 'on_request') {
+      if (maxPrice !== null && product.price > maxPrice && product.pricing_mode !== 'on_request') {
         return false;
       }
 
@@ -214,7 +208,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
     setFilterNewOnly(false);
     setFilterFeaturedOnly(false);
     setFilterInStockOnly(false);
-    setMaxPrice(1000);
+    setMaxPrice(null);
     setSortBy('featured');
   };
 
@@ -229,7 +223,16 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
     filterNewOnly ||
     filterFeaturedOnly ||
     filterInStockOnly ||
-    maxPrice < 1000;
+    maxPrice !== null;
+
+  const priceCeiling = Math.max(
+    1000,
+    ...products
+      .filter((product) => product.pricing_mode !== 'on_request')
+      .map((product) => product.price)
+  );
+  const sliderMax = Math.ceil(priceCeiling / 50) * 50;
+  const selectedMaxPrice = maxPrice ?? sliderMax;
 
   if (isLoading) return <PageSkeleton />;
 
@@ -266,7 +269,6 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               className="btn btn-outline"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
             >
-              <Filter size={18} />
               <span>{tx(t.catalog.filters)}{hasActiveFilters && (lang === 'en' ? ' (active)' : ' (مفعل)')}</span>
             </button>
           </div>
@@ -296,10 +298,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
             className={isMobileFiltersOpen ? 'mobile-filter-drawer-open' : 'catalog-sidebar'}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Filter size={18} color="var(--primary-700)" />
-                <span>{tx(t.catalog.filters)}</span>
-              </h3>
+              <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main)' }}>{tx(t.catalog.filters)}</h3>
               {hasActiveFilters && (
                 <button
                   onClick={clearAllFilters}
@@ -487,10 +486,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterOffersOnly(e.target.checked)}
                     style={{ accentColor: 'var(--accent-500)' }}
                   />
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <span>{tx(t.catalog.offersOnly)}</span>
-                    <i className="fa-solid fa-fire" style={{ color: '#EA580C' }} aria-hidden="true" />
-                  </span>
+                  <span>{tx(t.catalog.offersOnly)}</span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -499,10 +495,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterNewOnly(e.target.checked)}
                     style={{ accentColor: 'var(--primary-700)' }}
                   />
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <span>{tx(t.catalog.newOnly)}</span>
-                    <i className="fa-solid fa-wand-magic-sparkles" style={{ color: 'var(--primary-700)' }} aria-hidden="true" />
-                  </span>
+                  <span>{tx(t.catalog.newOnly)}</span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -511,10 +504,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                     onChange={(e) => setFilterFeaturedOnly(e.target.checked)}
                     style={{ accentColor: 'var(--primary-700)' }}
                   />
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                    <span>{tx(t.catalog.featuredOnly)}</span>
-                    <i className="fa-solid fa-star" style={{ color: '#D97706' }} aria-hidden="true" />
-                  </span>
+                  <span>{tx(t.catalog.featuredOnly)}</span>
                 </label>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.85rem' }}>
                   <input
@@ -535,15 +525,15 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
                   {tx(t.catalog.maxPrice)}
                 </label>
                 <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--primary-900)' }}>
-                  {maxPrice.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-EG')} {tx(t.general.currency)}
+                  {selectedMaxPrice.toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-EG')} {tx(t.general.currency)}
                 </span>
               </div>
               <input
                 type="range"
-                min="50"
-                max="1000"
+                min="0"
+                max={sliderMax}
                 step="25"
-                value={maxPrice}
+                value={selectedMaxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
                 style={{ width: '100%', accentColor: 'var(--primary-700)' }}
               />

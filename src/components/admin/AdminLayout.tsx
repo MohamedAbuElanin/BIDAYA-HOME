@@ -10,6 +10,7 @@ import {
   UserCog,
   History,
   Settings,
+  Calculator,
   LogOut,
   ExternalLink,
   Menu,
@@ -74,7 +75,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   };
 
   const navItems = [
-    { key: 'overview', label: 'نظرة عامة ومؤشرات', icon: LayoutDashboard },
+    { key: 'dashboard', label: 'نظرة عامة ومؤشرات', icon: LayoutDashboard },
     { key: 'products', label: 'إدارة المنتجات', icon: Package },
     { key: 'categories', label: 'الأقسام والتصنيفات', icon: Layers },
     { key: 'brands', label: 'العلامات التجارية', icon: Award },
@@ -82,7 +83,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     { key: 'customers', label: 'دليل العملاء', icon: Users },
     { key: 'analytics', label: 'تحليلات الزوار والتحويل', icon: BarChart3 },
     { key: 'users', label: 'المستخدمين والصلاحيات', icon: UserCog },
-    { key: 'activity', label: 'سجل العمليات (Audit Log)', icon: History },
+    { key: 'pricing', label: 'حاسبة التسعير والربحية', icon: Calculator },
+    { key: 'logs', label: 'سجل العمليات (Audit Log)', icon: History },
     { key: 'settings', label: 'إعدادات المتجر والربط', icon: Settings }
   ];
 
@@ -116,13 +118,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <img
-              src="/logo.svg"
+              src="/Logo/Icon White & Black.svg"
               alt="Bidaya Home logo"
               style={{
                 width: '42px',
                 height: '42px',
                 objectFit: 'contain',
-                filter: 'brightness(0) invert(1)',
                 flexShrink: 0
               }}
             />

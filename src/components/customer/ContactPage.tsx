@@ -64,6 +64,7 @@ export const ContactPage: React.FC = () => {
         </div>
 
         <div
+          className="storefront-grid storefront-contact-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',

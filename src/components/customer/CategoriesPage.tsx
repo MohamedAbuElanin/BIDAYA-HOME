@@ -53,6 +53,7 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onSelectCategory
 
         {/* Categories List Cards */}
         <div
+          className="storefront-grid storefront-category-page-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',

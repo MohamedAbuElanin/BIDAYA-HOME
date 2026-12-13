@@ -384,3 +384,63 @@ a {
     display: none;
   }
 }
+
+/* Storefront responsiveness only — the desktop administration area is intentionally excluded. */
+.storefront {
+  overflow-x: clip;
+}
+
+@media (max-width: 639px) {
+  .storefront .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .storefront .storefront-grid,
+  .storefront .hero-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px !important;
+  }
+
+  .storefront .hero-section {
+    padding: 32px 0 40px !important;
+  }
+
+  .storefront .hero-image {
+    height: 280px !important;
+  }
+
+  .storefront .btn-lg {
+    padding: 0.7rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  .product-modal-content,
+  .checkout-modal-content {
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+  }
+
+  .product-modal-grid,
+  .checkout-location-grid,
+  .product-modal-actions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .product-spec-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 2px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .navbar-brand > div {
+    display: none;
+  }
+
+  .hero-visual > div > div[style*="position: absolute"] {
+    inset-inline-end: 10px !important;
+    bottom: 10px !important;
+    padding: 8px 10px !important;
+  }
+}

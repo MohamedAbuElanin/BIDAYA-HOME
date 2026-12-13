@@ -166,6 +166,7 @@ export const FeaturedProductsSection: React.FC<FeaturedProductsSectionProps> = (
           </div>
         ) : (
           <div
+            className="storefront-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',

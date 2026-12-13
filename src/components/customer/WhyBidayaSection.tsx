@@ -76,6 +76,7 @@ export const WhyBidayaSection: React.FC = () => {
 
         {/* Reasons Cards Grid */}
         <div
+          className="storefront-grid storefront-why-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',

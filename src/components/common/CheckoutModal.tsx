@@ -274,6 +274,7 @@ export const CheckoutModal: React.FC = () => {
       }}
     >
       <div
+        className="checkout-modal-content"
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 'var(--radius-xl)',
@@ -599,7 +600,7 @@ export const CheckoutModal: React.FC = () => {
                 </div>
 
                 {/* 4. Governorate & Area Dependent Select Row */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+                <div className="checkout-location-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                   {/* Governorate */}
                   <div>
                     <label htmlFor="governorate" style={{ display: 'block', fontSize: '0.88rem', fontWeight: 700, marginBottom: '6px', color: 'var(--text-main)' }}>

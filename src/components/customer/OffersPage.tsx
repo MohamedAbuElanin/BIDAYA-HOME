@@ -95,6 +95,7 @@ export const OffersPage: React.FC<OffersPageProps> = ({ onOpenDetails, onNavigat
           </div>
         ) : (
           <div
+            className="storefront-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',

@@ -35,13 +35,14 @@ import { AnalyticsDashboard } from './components/admin/AnalyticsDashboard';
 import { UsersManagement } from './components/admin/UsersManagement';
 import { ActivityLogs } from './components/admin/ActivityLogs';
 import { SettingsManagement } from './components/admin/SettingsManagement';
+import { PricingProfitCalculator } from './components/admin/PricingProfitCalculator';
 import { analytics } from './services/analytics';
 import { getSupabaseClient } from './lib/supabase';
 import { dataStore } from './services/dataStore';
 import { captureAppException } from './lib/posthog';
 import type { AdminUser, Product } from './types';
 
-type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'orders' | 'customers' | 'analytics' | 'users' | 'logs' | 'settings';
+type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'orders' | 'customers' | 'analytics' | 'users' | 'logs' | 'settings' | 'pricing';
 
 const paths: Record<string, string> = { home: '/', catalog: '/catalog', categories: '/categories', offers: '/offers', about: '/about', contact: '/contact', wishlist: '/wishlist', compare: '/compare', admin: '/admin' };
 
@@ -82,13 +83,14 @@ const Storefront: React.FC = () => {
       categories: <CategoryManagement currentUser={adminUser} />, brands: <BrandManagement currentUser={adminUser} />,
       orders: <OrderManagement currentUser={adminUser} />, customers: <CustomerManagement />, analytics: <AnalyticsDashboard />,
       users: <UsersManagement currentUser={adminUser} />, logs: <ActivityLogs />, settings: <SettingsManagement currentUser={adminUser} />,
+      pricing: <PricingProfitCalculator />,
     };
     return <AdminLayout currentUser={adminUser} activeTab={adminTab} onSelectTab={(tab) => setAdminTab(tab as AdminTab)} onLogout={() => { void getSupabaseClient()?.auth.signOut(); setAdminUser(null); go('home'); }} onReturnToStore={() => go('home')}>{content[adminTab]}</AdminLayout>;
   };
 
   if (location.pathname === '/admin') return <ErrorBoundary key="admin">{adminContent()}</ErrorBoundary>;
 
-  return <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100svh' }}>
+  return <div className="storefront" style={{ display: 'flex', flexDirection: 'column', minHeight: '100svh' }}>
     <Navbar currentRoute={routeName} onNavigate={go} onSearch={(query) => navigate(`/catalog${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ''}`)} onSelectCategory={selectCategory} />
     <main style={{ flex: 1 }}>
       <ErrorBoundary key={location.pathname}>

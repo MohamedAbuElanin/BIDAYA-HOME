@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   UtensilsCrossed,
   Boxes,
@@ -31,11 +31,14 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
 }) => {
   const { lang, t, tx } = useLanguage();
   const [categories, setCategories] = useState<Category[]>([]);
+  const [products, setProducts] = useState(() => dataStore.getProducts());
 
   useEffect(() => {
     setCategories(dataStore.getCategories());
+    setProducts(dataStore.getProducts());
     return dataStore.subscribe(() => {
       setCategories(dataStore.getCategories());
+      setProducts(dataStore.getProducts());
     });
   }, []);
 
@@ -68,9 +71,24 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
     }
   };
 
-  const getCategoryProductsCount = (catId: string) => {
-    return dataStore.getProducts().filter((p) => p.category_id === catId).length;
-  };
+  const categoryProductCounts = useMemo(() => {
+    return products.reduce<Record<string, number>>((counts, product) => {
+      counts[product.category_id] = (counts[product.category_id] || 0) + 1;
+      return counts;
+    }, {});
+  }, [products]);
+
+  // Keep the home page focused: show only the four categories with the most
+  // products. Display order is used as a stable tie-breaker.
+  const featuredCategories = useMemo(() => {
+    return [...categories]
+      .sort((first, second) => {
+        const countDifference = (categoryProductCounts[second.id] || 0) - (categoryProductCounts[first.id] || 0);
+        if (countDifference !== 0) return countDifference;
+        return first.display_order - second.display_order;
+      })
+      .slice(0, 4);
+  }, [categories, categoryProductCounts]);
 
   const handleCategoryClick = (cat: Category) => {
     analytics.track('CATEGORY_VIEW', {
@@ -127,14 +145,15 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
 
         {/* Categories Grid */}
         <div
+          className="storefront-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: '20px'
           }}
         >
-          {categories.map((cat) => {
-            const count = getCategoryProductsCount(cat.id);
+          {featuredCategories.map((cat) => {
+            const count = categoryProductCounts[cat.id] || 0;
             return (
               <div
                 key={cat.id}

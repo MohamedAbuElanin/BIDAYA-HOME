@@ -107,6 +107,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
       }}
     >
       <div
+        className="product-modal-content"
         style={{
           backgroundColor: '#FFFFFF',
           borderRadius: 'var(--radius-xl)',
@@ -164,6 +165,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
         {/* Modal Body */}
         <div style={{ padding: '24px' }}>
           <div
+            className="product-modal-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -372,6 +374,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
                     <div style={{ border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                       {product.specifications.map((spec, idx) => (
                         <div
+                          className="product-spec-row"
                           key={idx}
                           style={{
                             display: 'grid',
@@ -427,7 +430,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
 
                 {/* Primary CTA Buttons */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                  <div className="product-modal-actions" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <button
                       onClick={handleAddToCart}
                       className="btn btn-outline"

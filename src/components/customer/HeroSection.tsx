@@ -21,6 +21,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCa
   const { t, tx } = useLanguage();
   return (
     <section
+      className="hero-section"
       style={{
         position: 'relative',
         backgroundColor: 'var(--bg-surface-subtle)',
@@ -57,6 +58,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCa
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div
+          className="hero-layout"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
@@ -188,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCa
           </div>
 
           {/* Hero Visual Showcase */}
-          <div style={{ position: 'relative' }}>
+          <div className="hero-visual" style={{ position: 'relative' }}>
             <div
               style={{
                 position: 'relative',
@@ -200,6 +202,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCa
               }}
             >
               <img
+                className="hero-image"
                 src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=900&auto=format&fit=crop&q=80"
                 alt="Bidaya Home Kitchen & Living"
                 style={{
