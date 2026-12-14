@@ -95,7 +95,7 @@ const Storefront: React.FC = () => {
     <main style={{ flex: 1 }}>
       <ErrorBoundary key={location.pathname}>
         <Routes>
-          <Route path="/" element={<><HeroSection onNavigate={go} onSelectCategory={selectCategory} /><CategorySection onSelectCategory={selectCategory} onViewAllCategories={() => go('categories')} /><FeaturedProductsSection onOpenDetails={openProduct} onViewAllProducts={() => go('catalog')} /><WhyBidayaSection /></>} />
+          <Route path="/" element={<><HeroSection onNavigate={go} /><CategorySection onSelectCategory={selectCategory} onViewAllCategories={() => go('categories')} /><FeaturedProductsSection onOpenDetails={openProduct} onViewAllProducts={() => go('catalog')} /><WhyBidayaSection /></>} />
           <Route path="/catalog" element={<CatalogPage initialCategoryId={params.get('category') || undefined} initialSubcategoryId={params.get('subcategory') || undefined} initialSearchQuery={params.get('q') || ''} onOpenDetails={openProduct} onSelectCategory={selectCategory} />} />
           <Route path="/categories" element={<CategoriesPage onSelectCategory={selectCategory} />} />
           <Route path="/offers" element={<OffersPage onOpenDetails={openProduct} onNavigateToProducts={() => go('catalog')} />} />

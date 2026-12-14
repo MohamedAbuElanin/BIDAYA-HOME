@@ -1,15 +1,10 @@
 import React from 'react';
 import {
   Sparkles,
-  MessageCircle,
-  Truck,
-  ShieldCheck,
   CheckCircle2,
   PhoneCall,
   HeartHandshake
 } from 'lucide-react';
-import { getDirectWhatsAppInquiryUrl } from '../../services/whatsapp';
-import { analytics } from '../../services/analytics';
 import { useLanguage } from '../../context/LanguageContext';
 
 export const WhyBidayaSection: React.FC = () => {
@@ -19,21 +14,6 @@ export const WhyBidayaSection: React.FC = () => {
       icon: Sparkles,
       title: tx(t.why.r1Title),
       desc: tx(t.why.r1Desc)
-    },
-    {
-      icon: MessageCircle,
-      title: tx(t.why.r2Title),
-      desc: tx(t.why.r2Desc)
-    },
-    {
-      icon: ShieldCheck,
-      title: tx(t.why.r3Title),
-      desc: tx(t.why.r3Desc)
-    },
-    {
-      icon: Truck,
-      title: tx(t.why.r4Title),
-      desc: tx(t.why.r4Desc)
     },
     {
       icon: PhoneCall,
@@ -81,7 +61,7 @@ export const WhyBidayaSection: React.FC = () => {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
             gap: '24px',
-            marginBottom: '40px'
+            marginBottom: 0
           }}
         >
           {reasons.map((item, idx) => {
@@ -134,43 +114,6 @@ export const WhyBidayaSection: React.FC = () => {
               </div>
             );
           })}
-        </div>
-
-        {/* WhatsApp Banner Callout */}
-        <div
-          style={{
-            background: 'linear-gradient(135deg, var(--primary-900) 0%, var(--primary-800) 100%)',
-            color: '#FFFFFF',
-            borderRadius: 'var(--radius-xl)',
-            padding: '32px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '20px',
-            boxShadow: 'var(--shadow-lg)'
-          }}
-        >
-          <div>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '6px', fontFamily: 'Cairo, sans-serif' }}>
-              {tx(t.why.ctaQuestion)}
-            </h3>
-            <p style={{ fontSize: '0.9rem', color: '#D1FAE5' }}>
-              {tx(t.why.ctaDesc)}
-            </p>
-          </div>
-
-          <a
-            href={getDirectWhatsAppInquiryUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => analytics.track('WHATSAPP_CLICK', { source: 'why_bidaya_banner' })}
-            className="btn btn-whatsapp btn-lg"
-            style={{ borderRadius: 'var(--radius-full)', textDecoration: 'none', padding: '12px 28px' }}
-          >
-            <MessageCircle size={20} />
-            <span>{tx(t.why.cta)}</span>
-          </a>
         </div>
       </div>
     </section>

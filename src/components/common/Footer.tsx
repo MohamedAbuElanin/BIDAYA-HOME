@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   MessageCircle,
-  Truck,
-  ShieldCheck,
-  RotateCcw,
-  Sparkles,
   Phone,
   Mail,
   MapPin,
@@ -12,7 +8,6 @@ import {
 } from 'lucide-react';
 import { dataStore } from '../../services/dataStore';
 import { getDirectWhatsAppInquiryUrl } from '../../services/whatsapp';
-import { analytics } from '../../services/analytics';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface FooterProps {
@@ -33,59 +28,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
 
   return (
     <footer style={{ backgroundColor: 'var(--bg-dark)', color: '#D6D9D6', marginTop: 'auto', borderTop: '4px solid var(--primary-700)' }}>
-      {/* Guarantees banner */}
-      <div style={{ backgroundColor: 'var(--bg-dark-surface)', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '24px 0' }}>
-        <div className="container">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '20px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(56, 149, 93, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4ADE80' }}>
-                <Truck size={24} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.95rem' }}>{tx(t.footer.shippingTitle)}</div>
-                <div style={{ fontSize: '0.8rem', color: '#9CA3AF' }}>{tx(t.footer.shippingDesc)}</div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(213, 175, 52, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--accent-400)' }}>
-                <ShieldCheck size={24} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.95rem' }}>{tx(t.footer.inspectTitle)}</div>
-                <div style={{ fontSize: '0.8rem', color: '#9CA3AF' }}>{tx(t.footer.inspectDesc)}</div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(56, 149, 93, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#4ADE80' }}>
-                <Sparkles size={24} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.95rem' }}>{tx(t.footer.qualityTitle)}</div>
-                <div style={{ fontSize: '0.8rem', color: '#9CA3AF' }}>{tx(t.footer.qualityDesc)}</div>
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(37, 211, 102, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#25D366' }}>
-                <MessageCircle size={24} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: '0.95rem' }}>{tx(t.footer.whatsappTitle)}</div>
-                <div style={{ fontSize: '0.8rem', color: '#9CA3AF' }}>{tx(t.footer.whatsappDesc)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main Footer Links */}
       <div className="container" style={{ padding: '48px 16px 32px' }}>
         <div

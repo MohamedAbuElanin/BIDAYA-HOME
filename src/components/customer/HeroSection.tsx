@@ -2,22 +2,18 @@ import React from 'react';
 import {
   Sparkles,
   ArrowLeft,
-  MessageCircle,
   Truck,
   ShieldCheck,
   PackageCheck,
   Grid
 } from 'lucide-react';
-import { getDirectWhatsAppInquiryUrl } from '../../services/whatsapp';
-import { analytics } from '../../services/analytics';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface HeroSectionProps {
   onNavigate: (route: string) => void;
-  onSelectCategory?: (categoryId: string) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCategory }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
   const { t, tx } = useLanguage();
   return (
     <section
@@ -146,22 +142,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectCa
                 <span>{tx(t.hero.ctaContact)}</span>
               </button>
 
-              <a
-                href={getDirectWhatsAppInquiryUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => analytics.track('WHATSAPP_CLICK', { source: 'hero_button' })}
-                className="btn btn-whatsapp"
-                style={{
-                  borderRadius: 'var(--radius-full)',
-                  padding: '12px 20px',
-                  fontWeight: 700,
-                  textDecoration: 'none'
-                }}
-              >
-                <MessageCircle size={18} />
-                <span>{tx(t.hero.ctaWhatsapp)}</span>
-              </a>
             </div>
 
             {/* Feature Highlights */}
