@@ -404,6 +404,7 @@ a {
 
   .storefront .hero-section {
     padding: 32px 0 40px !important;
+    min-height: auto !important;
   }
 
   .storefront .hero-image {
@@ -422,6 +423,7 @@ a {
   }
 
   .product-modal-grid,
+  .product-details-grid,
   .checkout-location-grid,
   .product-modal-actions {
     grid-template-columns: minmax(0, 1fr) !important;
@@ -430,6 +432,17 @@ a {
   .product-spec-row {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 2px !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .storefront .hero-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 32px !important;
+  }
+
+  .storefront .hero-image {
+    height: 420px !important;
   }
 }
 

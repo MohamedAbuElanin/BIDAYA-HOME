@@ -23,7 +23,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         backgroundColor: 'var(--bg-surface-subtle)',
         borderBottom: '1px solid var(--border-default)',
         overflow: 'hidden',
-        padding: '48px 0 60px'
+        padding: '48px 0',
+        minHeight: 'calc(100svh - 59px)',
+        display: 'flex',
+        alignItems: 'center'
       }}
     >
       {/* Background soft ambient accents */}
@@ -57,8 +60,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           className="hero-layout"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '40px',
+            gridTemplateColumns: 'minmax(0, 1.1fr) minmax(420px, 0.9fr)',
+            gap: '56px',
             alignItems: 'center'
           }}
         >
@@ -87,11 +90,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
             {/* Main Headline */}
             <h1
               style={{
-                fontSize: 'clamp(2rem, 4.5vw, 3rem)',
+                fontSize: 'clamp(2.35rem, 4.5vw, 3.65rem)',
                 fontWeight: 900,
                 color: 'var(--text-main)',
                 lineHeight: '1.25',
-                marginBottom: '18px',
+                marginBottom: '20px',
                 fontFamily: 'Cairo, sans-serif'
               }}
             >
@@ -108,7 +111,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 color: 'var(--text-secondary)',
                 lineHeight: '1.7',
                 marginBottom: '28px',
-                maxWidth: '540px'
+                maxWidth: '590px'
               }}
             >
               {tx(t.hero.subtext)}
@@ -121,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 gap: '14px',
-                marginBottom: '32px'
+                marginBottom: '38px'
               }}
             >
               <button
@@ -187,7 +190,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
                 alt="Bidaya Home Kitchen & Living"
                 style={{
                   width: '100%',
-                  height: '420px',
+                height: '520px',
                   objectFit: 'cover',
                   display: 'block'
                 }}

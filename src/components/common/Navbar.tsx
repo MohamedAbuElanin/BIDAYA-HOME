@@ -102,9 +102,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
   const slogan = lang === 'ar'
     ? (settings.slogan_ar || tx(t.general.slogan))
     : tx(t.general.slogan);
+  const nextLanguageCode = lang === 'ar' ? 'EN' : 'AR';
 
   return (
-    <header className={`glass-nav${isHeaderHidden && !isMobileMenuOpen ? ' is-hidden-mobile' : ''}`} style={{ position: 'sticky', top: 0, zIndex: 800 }}>
+    <header className={`glass-nav site-header${isHeaderHidden && !isMobileMenuOpen ? ' is-hidden-mobile' : ''}`} style={{ position: 'sticky', top: 0, zIndex: 800 }}>
       {/* Main Navbar Bar */}
       <div className="container navbar-main-container" style={{ padding: '12px 16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
@@ -240,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
               }}
             >
               <Languages size={16} />
-              <span className="navbar-language-label">{tx(t.general.switchToEn)}</span>
+              <span className="navbar-language-label">{nextLanguageCode}</span>
             </button>
             <button
               onClick={openCart}
@@ -260,9 +261,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
               title={tx(t.nav.cart)}
             >
               <ShoppingBag size={20} color={itemsCount > 0 ? 'var(--primary-700)' : 'var(--text-main)'} />
-              <span style={{ display: 'none' }} className="desktop-cart-label">
-                {tx(t.nav.cart)}
-              </span>
               {itemsCount > 0 && (
                 <span
                   style={{
@@ -327,6 +325,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
                   }}
                 >
                   <button
+                    className="desktop-nav-link"
                     onClick={() => onNavigate(link.key)}
                     style={{
                       background: isActive ? 'var(--primary-700)' : 'transparent',
@@ -504,6 +503,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
 
             return (
               <button
+                className="desktop-nav-link"
                 key={link.key}
                 onClick={() => onNavigate(link.key)}
                 style={{
@@ -553,6 +553,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
             );
           })}
           <button
+            className="desktop-nav-link"
             type="button"
             onClick={() => onNavigate('admin')}
             title={tx(t.topbar.admin)}
@@ -784,15 +785,47 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onSear
       )}
 
       <style>{`
+        .site-header { transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease; }
+        .site-header.is-hidden-mobile { transform: translateY(-105%); }
+
         @media (min-width: 860px) {
-          .desktop-search-form { display: block !important; }
-          .desktop-nav-bar { display: flex !important; }
-          .desktop-cart-label { display: inline !important; }
+          .navbar-main-container {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 8px 20px !important;
+          }
+          .navbar-main-container > div:first-child { display: contents; }
+          .navbar-brand { order: 1; gap: 9px !important; flex-shrink: 0; }
+          .navbar-logo { width: 42px !important; height: 42px !important; }
+          .navbar-brand-name { font-size: 1.08rem !important; }
+          .navbar-slogan { display: none; }
+          .desktop-search-form { display: none !important; }
+          .desktop-nav-bar {
+            order: 2;
+            flex: 1;
+            min-width: 0;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            border-top: 0 !important;
+            white-space: nowrap;
+          }
+          .desktop-nav-link { padding: 7px 11px !important; font-size: 0.84rem !important; }
+          .navbar-actions {
+            order: 3;
+            flex-shrink: 0;
+            gap: 8px !important;
+            padding-inline-start: 14px;
+            border-inline-start: 1px solid var(--border-subtle);
+          }
+          [data-navbar-menu] { display: none !important; }
         }
 
         @media (max-width: 859px) {
-          .glass-nav { transition: transform 320ms ease; }
-          .glass-nav.is-hidden-mobile { transform: translateY(-100%); }
           .navbar-main-container { padding: 7px 10px !important; }
           .navbar-brand { gap: 8px !important; }
           .navbar-logo { width: 36px !important; height: 36px !important; }

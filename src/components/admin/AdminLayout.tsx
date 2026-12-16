@@ -11,6 +11,7 @@ import {
   History,
   Settings,
   Calculator,
+  WalletCards,
   LogOut,
   ExternalLink,
   Menu,
@@ -84,6 +85,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     { key: 'analytics', label: 'تحليلات الزوار والتحويل', icon: BarChart3 },
     { key: 'users', label: 'المستخدمين والصلاحيات', icon: UserCog },
     { key: 'pricing', label: 'حاسبة التسعير والربحية', icon: Calculator },
+    { key: 'financial', label: 'الإدارة المالية', icon: WalletCards },
     { key: 'logs', label: 'سجل العمليات (Audit Log)', icon: History },
     { key: 'settings', label: 'إعدادات المتجر والربط', icon: Settings }
   ];

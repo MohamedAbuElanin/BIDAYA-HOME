@@ -37,13 +37,14 @@ import { UsersManagement } from './components/admin/UsersManagement';
 import { ActivityLogs } from './components/admin/ActivityLogs';
 import { SettingsManagement } from './components/admin/SettingsManagement';
 import { PricingProfitCalculator } from './components/admin/PricingProfitCalculator';
+import { FinancialManagement } from './components/admin/FinancialManagement';
 import { analytics } from './services/analytics';
 import { getSupabaseClient } from './lib/supabase';
 import { dataStore } from './services/dataStore';
 import { captureAppException } from './lib/posthog';
 import type { AdminUser, Product } from './types';
 
-type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'orders' | 'customers' | 'analytics' | 'users' | 'logs' | 'settings' | 'pricing';
+type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'orders' | 'customers' | 'analytics' | 'users' | 'logs' | 'settings' | 'pricing' | 'financial';
 
 const paths: Record<string, string> = { home: '/', catalog: '/catalog', categories: '/categories', offers: '/offers', about: '/about', contact: '/contact', privacy: '/privacy', wishlist: '/wishlist', compare: '/compare', admin: '/admin' };
 
@@ -85,6 +86,7 @@ const Storefront: React.FC = () => {
       orders: <OrderManagement currentUser={adminUser} />, customers: <CustomerManagement />, analytics: <AnalyticsDashboard />,
       users: <UsersManagement currentUser={adminUser} />, logs: <ActivityLogs />, settings: <SettingsManagement currentUser={adminUser} />,
       pricing: <PricingProfitCalculator />,
+      financial: <FinancialManagement currentUser={adminUser} />,
     };
     return <AdminLayout currentUser={adminUser} activeTab={adminTab} onSelectTab={(tab) => setAdminTab(tab as AdminTab)} onLogout={() => { void getSupabaseClient()?.auth.signOut(); setAdminUser(null); go('home'); }} onReturnToStore={() => go('home')}>{content[adminTab]}</AdminLayout>;
   };

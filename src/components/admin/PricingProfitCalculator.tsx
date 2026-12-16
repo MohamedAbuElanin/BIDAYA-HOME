@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Calculator, RotateCcw, TrendingUp, AlertTriangle } from 'lucide-react';
 import { Product } from '../../types';
 import { dataStore } from '../../services/dataStore';
+import { calculatePricing } from '../../services/financialCalculations';
 
 const money = (value: number) => `${Math.round(value).toLocaleString('ar-EG')} ج.م`;
 
@@ -11,8 +12,10 @@ export const PricingProfitCalculator: React.FC = () => {
   const [purchaseCost, setPurchaseCost] = useState(0);
   const [shippingCost, setShippingCost] = useState(0);
   const [packagingCost, setPackagingCost] = useState(0);
+  const [preparationCost, setPreparationCost] = useState(0);
   const [advertisingCost, setAdvertisingCost] = useState(0);
   const [otherCost, setOtherCost] = useState(0);
+  const [companyDeliveryCost, setCompanyDeliveryCost] = useState(0);
   const [paymentFeePercent, setPaymentFeePercent] = useState(0);
   const [paymentFeeFixed, setPaymentFeeFixed] = useState(0);
   const [deliveryCharged, setDeliveryCharged] = useState(0);
@@ -33,26 +36,14 @@ export const PricingProfitCalculator: React.FC = () => {
     if (product) setListPrice(product.price);
   };
 
-  const result = useMemo(() => {
-    const units = Math.max(1, Math.floor(quantity));
-    const salePrice = listPrice * (1 - Math.min(discountPercent, 100) / 100);
-    const baseCostPerUnit = purchaseCost + shippingCost + packagingCost + advertisingCost + otherCost;
-    const paymentFeePerUnit = salePrice * (paymentFeePercent / 100) + paymentFeeFixed;
-    const netProfitPerUnit = salePrice + deliveryCharged - baseCostPerUnit - paymentFeePerUnit;
-    const revenue = salePrice * units;
-    const totalProfit = netProfitPerUnit * units;
-    const totalCost = (baseCostPerUnit + paymentFeePerUnit) * units;
-    const netMargin = salePrice > 0 ? (netProfitPerUnit / salePrice) * 100 : 0;
-    const breakEvenPrice = (baseCostPerUnit + paymentFeeFixed - deliveryCharged) / Math.max(0.01, 1 - paymentFeePercent / 100);
-    const targetRate = paymentFeePercent / 100 + Math.min(targetMargin, 95) / 100;
-    const suggestedPrice = targetRate < 1
-      ? (baseCostPerUnit + paymentFeeFixed - deliveryCharged) / (1 - targetRate)
-      : 0;
-    return { units, salePrice, baseCostPerUnit, paymentFeePerUnit, netProfitPerUnit, revenue, totalProfit, totalCost, netMargin, breakEvenPrice, suggestedPrice };
-  }, [purchaseCost, shippingCost, packagingCost, advertisingCost, otherCost, paymentFeePercent, paymentFeeFixed, deliveryCharged, listPrice, discountPercent, quantity, targetMargin]);
+  const result = useMemo(() => calculatePricing({
+    purchaseCost, supplierShipping: shippingCost, packagingCost, preparationCost, advertisingCost, additionalCost: otherCost,
+    companyDeliveryCost, deliveryFeeCollected: deliveryCharged, paymentFeePercent, paymentFeeFixed, sellingPrice: listPrice,
+    discountPercent, quantity, targetMarginPercent: targetMargin
+  }), [purchaseCost, shippingCost, packagingCost, preparationCost, advertisingCost, otherCost, companyDeliveryCost, paymentFeePercent, paymentFeeFixed, deliveryCharged, listPrice, discountPercent, quantity, targetMargin]);
 
   const reset = () => {
-    setProductId(''); setPurchaseCost(0); setShippingCost(0); setPackagingCost(0); setAdvertisingCost(0); setOtherCost(0);
+    setProductId(''); setPurchaseCost(0); setShippingCost(0); setPackagingCost(0); setPreparationCost(0); setAdvertisingCost(0); setOtherCost(0); setCompanyDeliveryCost(0);
     setPaymentFeePercent(0); setPaymentFeeFixed(0); setDeliveryCharged(0); setListPrice(0); setDiscountPercent(0); setQuantity(1); setTargetMargin(25);
   };
 
@@ -69,9 +60,9 @@ export const PricingProfitCalculator: React.FC = () => {
   );
   const fields = [
     ['سعر شراء المنتج', purchaseCost, setPurchaseCost], ['شحن المورد لكل قطعة', shippingCost, setShippingCost],
-    ['تغليف وتجهيز لكل قطعة', packagingCost, setPackagingCost], ['إعلانات لكل قطعة', advertisingCost, setAdvertisingCost],
+    ['تغليف لكل قطعة', packagingCost, setPackagingCost], ['تجهيز لكل قطعة', preparationCost, setPreparationCost], ['إعلانات لكل قطعة', advertisingCost, setAdvertisingCost],
     ['مصاريف أخرى لكل قطعة', otherCost, setOtherCost], ['عمولة دفع ثابتة', paymentFeeFixed, setPaymentFeeFixed],
-    ['رسوم التوصيل المحصلة من العميل', deliveryCharged, setDeliveryCharged]
+    ['تكلفة توصيل تتحملها الشركة', companyDeliveryCost, setCompanyDeliveryCost], ['رسوم التوصيل المحصلة من العميل', deliveryCharged, setDeliveryCharged]
   ] as const;
 
   return <div style={{ display: 'grid', gap: '24px', maxWidth: '1120px' }}>
@@ -92,13 +83,13 @@ export const PricingProfitCalculator: React.FC = () => {
     </section>
 
     <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px' }}>
-      {([['سعر البيع بعد الخصم', result.salePrice, '#1E293B'], ['إجمالي التكلفة للقطعة', result.baseCostPerUnit + result.paymentFeePerUnit, '#1E293B'], ['صافي الربح للقطعة', result.netProfitPerUnit, result.netProfitPerUnit >= 0 ? '#047857' : '#B91C1C'], ['صافي الربح للكمية', result.totalProfit, result.totalProfit >= 0 ? '#047857' : '#B91C1C'], ['هامش الربح', result.netMargin, result.netMargin >= 0 ? '#047857' : '#B91C1C']] as Array<[string, number, string]>).map(([label, value, color]) => <div key={label} style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '18px' }}><div style={{ color: '#64748B', fontSize: '.82rem', fontWeight: 700 }}>{label}</div><div style={{ color, fontWeight: 900, fontSize: '1.35rem', marginTop: '6px' }}>{label === 'هامش الربح' ? `${value.toFixed(1)}%` : money(value)}</div></div>)}
+      {([['سعر البيع بعد الخصم', result.netSellingPrice, '#1E293B'], ['إجمالي التكلفة للقطعة', result.totalUnitCost, '#1E293B'], ['صافي الربح للقطعة', result.netProfitPerUnit, result.netProfitPerUnit >= 0 ? '#047857' : '#B91C1C'], ['صافي الربح للكمية', result.totalProfit, result.totalProfit >= 0 ? '#047857' : '#B91C1C'], ['هامش الربح', result.netMarginPercent, result.netMarginPercent >= 0 ? '#047857' : '#B91C1C'], ['نسبة الزيادة على التكلفة', result.markupPercent, '#1E293B']] as Array<[string, number, string]>).map(([label, value, color]) => <div key={label} style={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '18px' }}><div style={{ color: '#64748B', fontSize: '.82rem', fontWeight: 700 }}>{label}</div><div style={{ color, fontWeight: 900, fontSize: '1.35rem', marginTop: '6px' }}>{label.includes('نسبة') || label === 'هامش الربح' ? `${value.toFixed(1)}%` : money(value)}</div></div>)}
     </section>
 
-    <section style={{ background: result.netProfitPerUnit >= 0 ? '#ECFDF5' : '#FEF2F2', border: `1px solid ${result.netProfitPerUnit >= 0 ? '#A7F3D0' : '#FECACA'}`, borderRadius: 'var(--radius-lg)', padding: '20px', display: 'grid', gap: '10px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: result.netProfitPerUnit >= 0 ? '#047857' : '#B91C1C', fontWeight: 800 }}>{result.netProfitPerUnit >= 0 ? <TrendingUp size={20} /> : <AlertTriangle size={20} />}{result.netProfitPerUnit >= 0 ? 'العرض مربح وفق المدخلات الحالية.' : 'تنبيه: العرض يسبب خسارة وفق المدخلات الحالية.'}</div>
-      <div style={{ color: '#334155', fontSize: '.9rem' }}>نقطة التعادل: <strong>{money(result.breakEvenPrice)}</strong> للقطعة. وللوصول إلى هامش {targetMargin}%، سعر البيع المقترح قبل أي خصم هو <strong>{money(result.suggestedPrice)}</strong>.</div>
-      <div style={{ color: '#64748B', fontSize: '.8rem' }}>إجمالي إيراد الكمية: {money(result.revenue)} · إجمالي التكلفة: {money(result.totalCost)} · عدد القطع: {result.units}</div>
+    <section style={{ background: result.status === 'loss' ? '#FEF2F2' : result.status === 'below_target' ? '#FFFBEB' : '#ECFDF5', border: `1px solid ${result.status === 'loss' ? '#FECACA' : result.status === 'below_target' ? '#FDE68A' : '#A7F3D0'}`, borderRadius: 'var(--radius-lg)', padding: '20px', display: 'grid', gap: '10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: result.status === 'loss' ? '#B91C1C' : result.status === 'below_target' ? '#92400E' : '#047857', fontWeight: 800 }}>{result.status === 'profitable' ? <TrendingUp size={20} /> : <AlertTriangle size={20} />}{result.status === 'loss' ? 'تنبيه: العرض يسبب خسارة وفق المدخلات الحالية.' : result.status === 'below_target' ? 'العرض مربح لكنه أقل من هامش الربح المستهدف.' : 'العرض يحقق هامش الربح المستهدف.'}</div>
+      <div style={{ color: '#334155', fontSize: '.9rem' }}>نقطة التعادل والحد الأدنى المقبول: <strong>{money(result.breakEvenPrice)}</strong> للقطعة. وللوصول إلى هامش {targetMargin}%، سعر البيع المقترح قبل أي خصم هو <strong>{money(result.recommendedPrice)}</strong>.</div>
+      <div style={{ color: '#64748B', fontSize: '.8rem' }}>صافي مبيعات الكمية: {money(result.netSales)} · إجمالي الربح: {money(result.totalProfit)} · عدد القطع: {result.quantity}</div>
     </section>
   </div>;
 };

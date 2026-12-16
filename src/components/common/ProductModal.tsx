@@ -266,6 +266,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
                   <span>{lang === 'en' ? 'Secure cash on delivery' : 'دفع نقداً عند الاستلام بكل أمان وراحة بال'}</span>
                 </div>
               </div>
+
             </div>
 
             {/* Info & Purchase Section */}
@@ -355,43 +356,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
                   </div>
                 )}
 
-                {/* Description */}
-                {lang === 'ar' && <div style={{ marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)' }}>
-                    الوصف والمميزات:
-                  </h4>
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.7', whiteSpace: 'pre-line' }}>
-                    {product.description}
-                  </p>
-                </div>}
-
-                {/* Specifications Table */}
-                {lang === 'ar' && product.specifications && product.specifications.length > 0 && (
-                  <div style={{ marginBottom: '24px' }}>
-                    <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '8px', color: 'var(--text-main)' }}>
-                      المواصفات الفنية:
-                    </h4>
-                    <div style={{ border: '1px solid var(--border-default)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
-                      {product.specifications.map((spec, idx) => (
-                        <div
-                          className="product-spec-row"
-                          key={idx}
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: '130px 1fr',
-                            padding: '8px 12px',
-                            backgroundColor: idx % 2 === 0 ? 'var(--bg-surface-subtle)' : '#FFFFFF',
-                            fontSize: '0.85rem',
-                            borderBottom: idx < product.specifications.length - 1 ? '1px solid var(--border-subtle)' : 'none'
-                          }}
-                        >
-                          <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{spec.key}</span>
-                          <span style={{ color: 'var(--text-main)' }}>{spec.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </div>
 
               {/* Quantity Selector & Action CTAs */}
@@ -462,6 +426,66 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose, on
               </div>
             </div>
           </div>
+
+          {/* Full-width details use both sides of the modal instead of extending one column. */}
+          {(product.description || product.specifications?.length) && (
+            <section
+              style={{
+                marginTop: '32px',
+                paddingTop: '24px',
+                borderTop: '1px solid var(--border-default)'
+              }}
+            >
+              <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '16px' }}>
+                <Layers size={20} color="var(--primary-700)" />
+                {lang === 'en' ? 'Product details' : 'تفاصيل المنتج'}
+              </h2>
+
+              <div
+                className="product-details-grid"
+                style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '20px', alignItems: 'start' }}
+              >
+                <section style={{ padding: '20px', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-lg)', backgroundColor: 'var(--bg-surface-subtle)' }}>
+                  <h3 style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--primary-900)', marginBottom: '10px' }}>
+                    {lang === 'en' ? 'Description & benefits' : 'الوصف والمميزات'}
+                  </h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '.92rem', lineHeight: 1.9, whiteSpace: 'pre-line' }}>
+                    {product.description || (lang === 'en' ? 'Product details are available on request.' : 'تفاصيل المنتج متاحة عند الطلب.')}
+                  </p>
+                </section>
+
+                <section style={{ padding: '20px', border: '1px solid var(--border-default)', borderRadius: 'var(--radius-lg)', backgroundColor: '#FFFFFF' }}>
+                  <h3 style={{ fontSize: '.95rem', fontWeight: 800, color: 'var(--primary-900)', marginBottom: '10px' }}>
+                    {lang === 'en' ? 'Specifications' : 'المواصفات'}
+                  </h3>
+                  {product.specifications?.length ? (
+                    <div style={{ display: 'grid', gap: '7px' }}>
+                      {product.specifications.map((spec, idx) => (
+                        <div
+                          key={`${spec.key}-${idx}`}
+                          className="product-spec-row"
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'minmax(110px, .8fr) minmax(0, 1.2fr)',
+                            gap: '12px',
+                            padding: '10px 11px',
+                            borderRadius: 'var(--radius-sm)',
+                            backgroundColor: idx % 2 === 0 ? 'var(--bg-surface-subtle)' : 'var(--primary-50)',
+                            fontSize: '.84rem'
+                          }}
+                        >
+                          <span style={{ color: 'var(--text-secondary)', fontWeight: 700 }}>{spec.key}</span>
+                          <span style={{ color: 'var(--text-main)' }}>{spec.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p style={{ color: 'var(--text-muted)', fontSize: '.9rem', lineHeight: 1.8 }}>{lang === 'en' ? 'Contact us if you need any additional specifications.' : 'تواصل معنا إذا احتجت أي مواصفات إضافية.'}</p>
+                  )}
+                </section>
+              </div>
+            </section>
+          )}
 
           {/* Related Products Carousel / Grid */}
           {relatedProducts.length > 0 && (
