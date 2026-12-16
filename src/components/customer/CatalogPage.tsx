@@ -237,7 +237,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
   if (isLoading) return <PageSkeleton />;
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-main)', minHeight: '80vh', padding: '36px 0 64px' }}>
+    <div className="catalog-page" style={{ backgroundColor: 'var(--bg-main)', minHeight: '80vh', padding: '36px 0 64px' }}>
       <div className="container">
         {/* Page Title & Breadcrumb */}
         <div style={{ marginBottom: '28px' }}>
@@ -541,7 +541,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           </aside>
 
           {/* Main Products Grid */}
-          <main>
+          <main className="catalog-products">
             {/* Dynamic Collections Tab Bar */}
             <div
               style={{
@@ -772,6 +772,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
               </div>
             ) : (
               <div
+                className="storefront-grid catalog-products-grid"
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
@@ -795,6 +796,7 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
         @media (max-width: 860px) {
           .catalog-grid-layout {
             grid-template-columns: 1fr !important;
+            gap: 20px !important;
           }
           .catalog-sidebar {
             display: none !important;
@@ -802,6 +804,19 @@ export const CatalogPage: React.FC<CatalogPageProps> = ({
           .mobile-filter-drawer-open {
             display: block !important;
             margin-bottom: 24px;
+            position: static !important;
+          }
+          .catalog-products {
+            min-width: 0;
+          }
+        }
+
+        @media (max-width: 639px) {
+          .catalog-page {
+            padding: 24px 0 48px !important;
+          }
+          .catalog-products-grid {
+            gap: 16px !important;
           }
         }
       `}</style>

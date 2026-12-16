@@ -57,6 +57,16 @@ export const PricingProfitCalculator: React.FC = () => {
   };
 
   const inputStyle = { width: '100%', padding: '10px 12px', border: '1px solid #CBD5E1', borderRadius: '8px', font: 'inherit', direction: 'ltr' as const, textAlign: 'right' as const };
+  const numericInput = (value: number, setter: (value: number) => void, placeholder = '0') => (
+    <input
+      type="text"
+      inputMode="decimal"
+      placeholder={placeholder}
+      value={value === 0 ? '' : value}
+      onChange={updateNumber(setter)}
+      style={inputStyle}
+    />
+  );
   const fields = [
     ['سعر شراء المنتج', purchaseCost, setPurchaseCost], ['شحن المورد لكل قطعة', shippingCost, setShippingCost],
     ['تغليف وتجهيز لكل قطعة', packagingCost, setPackagingCost], ['إعلانات لكل قطعة', advertisingCost, setAdvertisingCost],
@@ -72,12 +82,12 @@ export const PricingProfitCalculator: React.FC = () => {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px' }}>
         <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>منتج موجود (اختياري)<select value={productId} onChange={(event) => selectProduct(event.target.value)} style={inputStyle}><option value="">إدخال يدوي</option>{products.map(product => <option value={product.id} key={product.id}>{product.name_ar} — {money(product.price)}</option>)}</select></label>
-        {fields.map(([label, value, setter]) => <label key={label} style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>{label}<input type="number" min="0" value={value} onChange={updateNumber(setter)} style={inputStyle} /></label>)}
-        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>عمولة الدفع (%)<input type="number" min="0" max="100" value={paymentFeePercent} onChange={updateNumber(setPaymentFeePercent)} style={inputStyle} /></label>
-        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>سعر البيع قبل الخصم<input type="number" min="0" value={listPrice} onChange={updateNumber(setListPrice)} style={inputStyle} /></label>
-        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>خصم العرض (%)<input type="number" min="0" max="100" value={discountPercent} onChange={updateNumber(setDiscountPercent)} style={inputStyle} /></label>
-        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>عدد القطع<input type="number" min="1" step="1" value={quantity} onChange={updateNumber(setQuantity)} style={inputStyle} /></label>
-        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>هامش الربح المستهدف (%)<input type="number" min="0" max="95" value={targetMargin} onChange={updateNumber(setTargetMargin)} style={inputStyle} /></label>
+        {fields.map(([label, value, setter]) => <label key={label} style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>{label}{numericInput(value, setter)}</label>)}
+        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>عمولة الدفع (%) {numericInput(paymentFeePercent, setPaymentFeePercent)}</label>
+        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>سعر البيع قبل الخصم {numericInput(listPrice, setListPrice)}</label>
+        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>خصم العرض (%) {numericInput(discountPercent, setDiscountPercent)}</label>
+        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>عدد القطع {numericInput(quantity, setQuantity, 'مثال: 1')}</label>
+        <label style={{ display: 'grid', gap: '6px', fontWeight: 700, fontSize: '.86rem' }}>هامش الربح المستهدف (%) {numericInput(targetMargin, setTargetMargin, 'مثال: 25')}</label>
       </div>
     </section>
 

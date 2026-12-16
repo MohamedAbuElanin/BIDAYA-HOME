@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Category } from '../../types';
 import {
   MessageCircle,
   Phone,
@@ -18,11 +19,12 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) => {
   const { lang, t, tx } = useLanguage();
   const [settings, setSettings] = useState(dataStore.getSettings());
-  const categories = dataStore.getCategories().slice(0, 5);
+  const [categories, setCategories] = useState<Category[]>(() => dataStore.getCategories().slice(0, 5));
 
   useEffect(() => {
     return dataStore.subscribe(() => {
       setSettings(dataStore.getSettings());
+      setCategories(dataStore.getCategories().slice(0, 5));
     });
   }, []);
 
@@ -149,7 +151,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
                 <li key={cat.id}>
                   <button
                     onClick={() => {
-                      if (onSelectCategory) onSelectCategory(cat.id);
+                      if (onSelectCategory) {
+                        onSelectCategory(cat.id);
+                        return;
+                      }
                       onNavigate('catalog');
                     }}
                     style={{
@@ -235,6 +240,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onSelectCategory }) 
                   onMouseLeave={(e) => { e.currentTarget.style.color = '#9CA3AF'; }}
                 >
                   {tx(t.nav.contact)}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('privacy')}
+                  style={{ background: 'none', border: 'none', color: '#9CA3AF', fontSize: '0.9rem', cursor: 'pointer', padding: 0 }}
+                  onMouseEnter={(e) => { e.currentTarget.style.color = '#4ADE80'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.color = '#9CA3AF'; }}
+                >
+                  {tx(t.footer.privacyPolicy)}
                 </button>
               </li>
             </ul>

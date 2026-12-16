@@ -21,6 +21,7 @@ import { CategoriesPage } from './components/customer/CategoriesPage';
 import { OffersPage } from './components/customer/OffersPage';
 import { AboutPage } from './components/customer/AboutPage';
 import { ContactPage } from './components/customer/ContactPage';
+import { PrivacyPolicyPage } from './components/customer/PrivacyPolicyPage';
 import { NotFoundPage } from './components/customer/NotFoundPage';
 import { ProductCollectionPage } from './components/customer/ProductCollectionPage';
 import { AdminAuth } from './components/admin/AdminAuth';
@@ -44,7 +45,7 @@ import type { AdminUser, Product } from './types';
 
 type AdminTab = 'dashboard' | 'products' | 'categories' | 'brands' | 'orders' | 'customers' | 'analytics' | 'users' | 'logs' | 'settings' | 'pricing';
 
-const paths: Record<string, string> = { home: '/', catalog: '/catalog', categories: '/categories', offers: '/offers', about: '/about', contact: '/contact', wishlist: '/wishlist', compare: '/compare', admin: '/admin' };
+const paths: Record<string, string> = { home: '/', catalog: '/catalog', categories: '/categories', offers: '/offers', about: '/about', contact: '/contact', privacy: '/privacy', wishlist: '/wishlist', compare: '/compare', admin: '/admin' };
 
 const Storefront: React.FC = () => {
   const location = useLocation();
@@ -101,6 +102,7 @@ const Storefront: React.FC = () => {
           <Route path="/offers" element={<OffersPage onOpenDetails={openProduct} onNavigateToProducts={() => go('catalog')} />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} />
           <Route path="/wishlist" element={<ProductCollectionPage type="wishlist" ids={wishlistIds} onOpenDetails={openProduct} onBrowse={() => go('catalog')} />} />
           <Route path="/compare" element={<ProductCollectionPage type="compare" ids={compareIds} onOpenDetails={openProduct} onBrowse={() => go('catalog')} />} />
           <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
